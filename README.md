@@ -1,63 +1,52 @@
-# Astro Starter Kit: Blog
+# Tech Notes | Deepak Pun
 
-```sh
-npm create astro@latest -- --template blog
-```
+A fast, minimal static Markdown knowledge base documenting my cloud architecture experiments, DevOps capstones, homelab setups, and troubleshooting logs.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+🌐 **Live Site:** [https://notes.deepakpun.com](https://notes.deepakpun.com)  
+🏠 **Main Portfolio:** [deepakpun.com](https://deepakpun.com)  
+🧪 **DevOps Sandbox (SnipScale):** [https://labs.deepakpun.com](https://labs.deepakpun.com)
 
-Features:
+## ✨ Features
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+- **Bilingual i18n Routing:** Supports technical notes in both **English (`/notes/en/`)** and **Nepali (`/notes/ne/`)**.
+- **Type-Safe Content Collections:** Powered by Astro Content Collections with Zod schema validation for Markdown frontmatter.
+- **Zero-JS Static Performance:** Fast, minimal layout with 100/100 Lighthouse performance, canonical URLs, RSS feed, and automatic sitemap generation.
+- **Automated CI/CD:** Deployed automatically via **Vercel** on every push to `main`.
 
-## 🚀 Project Structure
+## 🛠 Tech Stack
 
-Inside of your Astro project, you'll see the following folders and files:
+- **Framework:** [Astro](https://astro.build)
+- **Content:** Markdown & Astro Content Collections
+- **Hosting & CI/CD:** Vercel + GitHub
+- **DNS & Routing:** AWS Route 53
+
+## 📂 Project Structure
 
 ```text
-├── public/
+├── public/                 # Static assets and favicons
 ├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+│   ├── assets/             # Optimized images referenced in notes
+│   ├── components/         # Reusable Astro UI components
+│   ├── content/            # Bilingual Markdown collections (en / ne)
+│   ├── layouts/            # Page and note layouts
+│   └── pages/              # File-based and i18n dynamic routes
+├── astro.config.mjs        # Astro & i18n configuration
+└── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🚀 Local Development
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```bash
+# Install dependencies
+npm install
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+# Start local dev server at localhost:4321
+npm run dev
 
-Any static assets, like images, can be placed in the `public/` directory.
+# Build production site to ./dist/
+npm run build
+```
 
-## 🧞 Commands
+## 📝 License & Credit
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Base theme inspired by [Bear Blog](https://github.com/HermanMartinus/bearblog/). Content © 2026 Deepak Pun.
