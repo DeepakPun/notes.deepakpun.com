@@ -8,7 +8,7 @@ heroImage: "@/assets/default.jpg"
 featured: true
 ---
 
-While most of my day-to-day work focuses on full-stack web development, **SnipScale** (`https://deepakpun.com`) is my foundational DevOps sandbox (`Capstone 01`)—a decoupled, microservice-based URL shortener built to get my feet wet with container virtualization, automated pipeline assertions, and cloud deployments.
+While most of my day-to-day work focuses on full-stack web development, **SnipScale** (`https://labs.deepakpun.com`) is my foundational DevOps sandbox (`Capstone 01`)—a decoupled, microservice-based URL shortener built to get my feet wet with container virtualization, automated pipeline assertions, and cloud deployments.
 
 ## System Overview
 
