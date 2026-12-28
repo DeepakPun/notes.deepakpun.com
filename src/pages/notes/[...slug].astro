@@ -1,5 +1,6 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { type CollectionEntry, getCollection } from "astro:content";
+import { marked } from "marked";
 import BlogPost from "../../layouts/BlogPost.astro";
 import Disclaimer from "@/components/Disclaimer.astro";
 
@@ -13,11 +14,11 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<"note">;
 
 const note = Astro.props;
-const { Content } = await render(note);
+const htmlContent = await marked.parse(note.data.body);
 const lang = note.id.startsWith("ne/") ? "ne" : "en";
 ---
 
 <BlogPost {...note.data}>
   <Disclaimer lang={lang} />
-  <Content />
+  <div set:html={htmlContent} />
 </BlogPost>

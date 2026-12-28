@@ -130,7 +130,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 
           {heroImage && (
             <div class="hero-image-side">
-              <Image src={heroImage} alt="" />
+              <img src={heroImage} alt={title} class="w-full rounded-xl" />
             </div>
           )}
         </div>
