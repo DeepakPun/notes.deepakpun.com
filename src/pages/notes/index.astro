@@ -2,11 +2,11 @@
 import { Image } from "astro:assets";
 import { getCollection, type CollectionEntry } from "astro:content";
 import BaseHead from "../../components/BaseHead.astro";
+import Disclaimer from "../../components/Disclaimer.astro";
 import Footer from "../../components/Footer.astro";
 import FormattedDate from "../../components/FormattedDate.astro";
 import Header from "../../components/Header.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../../consts";
-import Disclaimer from "@/components/Disclaimer.astro";
 
 // Fetch posts, filter out everything except the 'en/' folder, and sort featured first, then by date
 const notes: CollectionEntry<"note">[] = (await getCollection("note"))
@@ -19,174 +19,101 @@ const notes: CollectionEntry<"note">[] = (await getCollection("note"))
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-    <style>
-      /* 1. Target the global body element across Astro's scoping barrier */
-      :global(body) {
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        margin: 0;
-      }
-
-      /* 2. Force the main block to eat up all empty vertical space */
-      main {
-        flex: 1;
-        width: 960px;
-        max-width: 100%;
-        margin: 0 auto;
-        padding: 0 1rem;
-        box-sizing: border-box;
-      }
-      ul {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-        list-style-type: none;
-        margin: 0;
-        padding: 15px 0;
-      }
-      ul li {
-        width: 100%;
-      }
-      /* Turns the link container into a side-by-side flex layout */
-      ul li a {
-        display: flex;
-        align-items: center;
-        gap: 1.5rem;
-        text-decoration: none;
-        transition: 0.2s ease;
-      }
-      /* Limits the image size and makes it uniform */
-      .image-wrapper {
-        flex-shrink: 0;
-        width: 180px;
-        height: auto;
-      }
-      .image-wrapper img {
-        width: 100%;
-        height: auto;
-        border-radius: 8px;
-        display: block;
-      }
-      .post-details {
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-      }
-      .title {
-        margin: 0;
-        color: rgb(var(--black));
-        line-height: 1.2;
-        font-size: 1.5rem;
-      }
-      .date {
-        margin: 0;
-        color: rgb(var(--gray));
-      }
-
-      /* --- Highlighted Featured Card Styling (Bluish Theme) --- */
-      ul li.featured {
-        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-        border: 2px solid #2563eb;
-        border-radius: 12px;
-        padding: 1.25rem;
-        box-sizing: border-box;
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
-        transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-      ul li.featured:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.18);
-      }
-      .badge {
-        align-self: flex-start;
-        background-color: #1d4ed8;
-        color: #ffffff;
-        font-size: 0.72rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 0.25rem 0.65rem;
-        border-radius: 6px;
-        margin-bottom: 0.35rem;
-      }
-      ul li.featured .title {
-        color: #0f172a;
-      }
-      ul li.featured a:hover .title {
-        color: #1d4ed8;
-      }
-      .description {
-        margin: 0.35rem 0 0;
-        color: #334155;
-        font-size: 0.95rem;
-        line-height: 1.45;
-      }
-      /* Hover States */
-      ul li a:hover h4,
-      ul li a:hover .date {
-        color: rgb(var(--accent));
-      }
-      ul a:hover img {
-        box-shadow: var(--box-shadow);
-      }
-
-      /* Mobile Responsive Fix */
-      @media (max-width: 600px) {
-        ul li a {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 0.75rem;
-        }
-        .image-wrapper {
-          width: 100%;
-        }
-      }
-    </style>
+    <BaseHead title={`Notes | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
   </head>
-  <body>
+
+  <body class="flex min-h-screen flex-col bg-zinc-950 text-zinc-200 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
     <Header />
-    <main>
-      <Disclaimer />
-      <section>
-        <ul>
-          {notes.map((note) => (
-            <li class:list={[{ featured: note.data.featured }]}>
-              <a href={`/notes/${note.id}/`}>
-                {note.data.heroImage && (
-                  <div class="image-wrapper">
-                    <Image
-                      width={360}
-                      height={180}
-                      src={note.data.heroImage}
-                      alt=""
-                    />
+
+    <main class="mx-auto w-full max-w-360 flex-1 px-6 py-10 sm:py-14">
+      <!-- Page Header -->
+      <div class="mb-6">
+        <div class="mb-2 font-mono text-xs tracking-wider text-emerald-400">
+          // ARCHIVE_INDEX
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
+          Latest Technical Notes
+        </h1>
+      </div>
+
+      <Disclaimer defaultOpen={false} />
+
+      <!-- Notes List -->
+      <section class="mt-8">
+        <ul class="flex flex-col gap-5">
+          {notes.map((note, index) => {
+            const isEven = index % 2 === 0;
+
+            return (
+              <li>
+                <a
+                  href={`/notes/${note.id}/`}
+                  class:list={[
+                    "group flex flex-col items-start gap-4 rounded-xl border p-4 transition duration-200 sm:flex-row sm:items-center sm:gap-6 sm:p-5",
+                    note.data.featured
+                      ? "border-emerald-400/70 bg-linear-to-br from-emerald-950/75 via-emerald-900/25 to-zinc-900 shadow-lg shadow-emerald-950/30 hover:-translate-y-0.5 hover:border-emerald-300"
+                      : isEven
+                        ? "border-zinc-700 bg-zinc-800/85 hover:border-emerald-500/50 hover:bg-zinc-800"
+                        : "border-slate-800 bg-slate-900/90 hover:border-emerald-500/50 hover:bg-slate-800/80",
+                  ]}
+                >
+                  {note.data.heroImage && (
+                    <div class="w-full shrink-0 overflow-hidden rounded-lg border border-zinc-800 sm:w-44">
+                      <Image
+                        width={360}
+                        height={180}
+                        src={note.data.heroImage}
+                        alt={note.data.title}
+                        class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+
+                  <div class="flex flex-1 flex-col gap-1.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      {note.data.featured && (
+                        <span class="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-emerald-300 uppercase">
+                          Featured Project • Microservices
+                        </span>
+                      )}
+                      {note.data.hasNepali && (
+                        <span class="rounded-md border border-zinc-700 bg-zinc-800/80 px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+                          EN / NE
+                        </span>
+                      )}
+                    </div>
+
+                    <h2 class="text-lg font-bold leading-snug text-zinc-100 transition group-hover:text-emerald-400 sm:text-xl">
+                      {note.data.title}
+                    </h2>
+
+                    <p class="font-mono text-xs text-zinc-400">
+                      <FormattedDate date={note.data.pubDate} />
+                    </p>
+
+                    {note.data.description && (
+                      <p
+                        class:list={[
+                          "mt-1 text-sm leading-relaxed",
+                          note.data.featured
+                            ? "text-zinc-200"
+                            : "line-clamp-2 text-zinc-400",
+                        ]}
+                      >
+                        {note.data.description}
+                      </p>
+                    )}
                   </div>
-                )}
-                <div class="post-details">
-                  {note.data.featured && (
-                    <span class="badge">Featured Project • Microservices</span>
-                  )}
-                  <h4 class="title">{note.data.title}</h4>
-                  <p class="date">
-                    <FormattedDate date={note.data.pubDate} />
-                  </p>
-                  {note.data.featured && note.data.description && (
-                    <p class="description">{note.data.description}</p>
-                  )}
-                </div>
-              </a>
-              {!note.data.featured && <hr />}
-            </li>
-          ))}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </main>
+
     <Footer />
   </body>
 </html>

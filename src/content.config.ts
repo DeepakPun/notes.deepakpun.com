@@ -2,11 +2,12 @@ import { defineCollection, z } from 'astro:content';
 
 const note = defineCollection({
 	loader: async () => {
-		const apiUrl = import.meta.env.DEV
-			? 'http://localhost:3000/api/public/notes'
-			: 'https://deepakpun.com';
+		// const apiUrl = import.meta.env.DEV
+		// ? 'http://localhost:3000/api/public/notes'
+		// : 'https://admin.deepakpun.com';
+		const apiUrl = 'https://admin.deepakpun.com';
 
-		const res = await fetch(apiUrl);
+		const res = await fetch(`${apiUrl}/api/public/notes`);
 
 		if (!res.ok) {
 			throw new Error(`Failed to fetch notes from CMS: ${res.status}`);

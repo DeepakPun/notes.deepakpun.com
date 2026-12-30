@@ -7,39 +7,56 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
   </head>
-  <body class="site-wrapper">
+  <body class="flex min-h-screen flex-col bg-zinc-950 text-zinc-200 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
     <Header />
-    <main class="main-content">
-      <h1>🧑‍🚀 Hello, from my tech notes/docs page!</h1>
-      <p>
-        Hi, I'm Deepak. This is an isolated, minimal note space where I publish
-        quick updates about my projects, microservices app setups, and general
-        technical notes.
-      </p>
-      <p>
-        Everything here is written in raw Markdown and deployed instantly via
-        Astro and Vercel. Click the Latest Notes link above to view latest
-        posts.
-      </p>
 
-      <Disclaimer />
+    <main class="mx-auto w-full max-w-360 flex-1 px-6 py-12 sm:py-20">
+      <!-- Status / Terminal Badge -->
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1 font-mono text-xs text-zinc-400">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        <span>TECH_NOTES // ASTRO + MARKDOWN</span>
+      </div>
+
+      <!-- Hero Heading -->
+      <h1 class="mb-6 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
+        🧑‍🚀 Hello, from my tech notes &amp; docs space!
+      </h1>
+
+      <!-- Intro Copy -->
+      <div class="space-y-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+        <p>
+          Hi, I'm <span class="font-medium text-zinc-100">Deepak</span>. This is
+          an isolated, minimal note space where I publish quick updates about my
+          projects, microservices app setups, and general technical notes.
+        </p>
+        <p>
+          Everything here is written in raw Markdown and deployed instantly via
+          <span class="font-mono text-sm text-zinc-300">Astro</span> and
+          <span class="font-mono text-sm text-zinc-300">Vercel</span>.
+        </p>
+      </div>
+
+      <!-- Primary Call to Action -->
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="/notes"
+          class="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-white"
+        >
+          Browse Latest Notes
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Divider & Disclaimer -->
+      <div class="mt-14 border-t border-zinc-800/80 pt-8 text-sm text-zinc-500">
+        <Disclaimer />
+      </div>
     </main>
+
     <Footer />
   </body>
 </html>
-
-<style>
-  .site-wrapper {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    margin: 0;
-  }
-  .main-content {
-    flex: 1;
-  }
-</style>

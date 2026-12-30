@@ -2,25 +2,12 @@
 const currentYear = new Date().getFullYear();
 ---
 
-<footer>&copy; {currentYear} Deepak Pun. All rights reserved.</footer>
-<style>
-  footer {
-    padding: 1em 1em 1em 1em;
-    background: linear-gradient(var(--gray-gradient)) no-repeat;
-    color: rgb(var(--gray));
-    text-align: center;
-  }
-  .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 1em;
-    margin-top: 1em;
-  }
-  .social-links a {
-    text-decoration: none;
-    color: rgb(var(--gray));
-  }
-  .social-links a:hover {
-    color: rgb(var(--gray-dark));
-  }
-</style>
+<footer class="border-t border-zinc-800 bg-zinc-900/60">
+  <div class="mx-auto flex max-w-3xl flex-col items-center justify-between gap-3 px-6 py-8 font-mono text-xs text-zinc-300 sm:flex-row">
+    <div class="flex items-center gap-2">
+      <span class="font-semibold tracking-wider text-zinc-100">DEEPAK.PUN</span>
+      <span class="text-zinc-500">|</span>
+      <span>&copy; {currentYear} Deepak Pun. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
